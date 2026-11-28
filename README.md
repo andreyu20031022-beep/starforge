@@ -1,15 +1,40 @@
-# 星際霸權 STARFORGE
+# STARFORGE 2.0｜灰燼紀元
 
-以台灣繁體中文呈現的單人 2D 太空策略網頁遊戲。
+原創 Grimdark 軍事科幻單人太空策略網頁遊戲。以大規模艦隊戰爭、星域擴張與帝國工業為核心，不使用任何既有作品的專有角色、陣營或美術素材。
 
 ## 開始遊玩
 
-使用瀏覽器開啟 `index.html` 即可遊玩。遊戲進度會自動儲存在目前瀏覽器的 `localStorage`。
+使用瀏覽器開啟 `index.html`，或前往 GitHub Pages 網站。遊戲進度會自動儲存在目前瀏覽器的 `localStorage`，也可使用「儲存戰役」手動儲存。
 
-## 使用 GitHub Pages 部署
+## 2.0：THE AGE OF ASH
 
-1. 開啟此 Repository 的 **Settings**。
+- 灰燼紀元軍事指揮中心視覺主題。
+- 30 個星系的星域地圖與可選取節點。
+- 原創人類統合帝國及多個敵對勢力設定。
+- 擴充艦隊船塢：截擊機、魚雷轟炸機、護衛艦、驅逐艦、巡洋艦、戰列艦、無畏艦、航空母艦、泰坦級戰略艦。
+- 戰略科技司令部與五條科技研究方向。
+- 行星工業、資源生產、殖民與艦隊戰力系統。
+- 「最後邊疆」第一戰役命令。
+- 舊版瀏覽器存檔相容遷移：更新後會盡可能保留舊資源、艦艇與星系控制狀態。
+
+## 操作
+
+1. 點選星系節點查看情報。
+2. 殖民中立星系，或集結艦隊攻佔敵方星系。
+3. 在行星工業頁面升級生產設施。
+4. 在艦隊船塢建造艦艇，於科技司令部研究升級。
+5. 按「結束回合」取得資源收入並推進戰役。
+
+## GitHub Pages 部署
+
+1. 開啟 Repository 的 **Settings**。
 2. 左側選擇 **Pages**。
-3. 在 **Build and deployment** 下，將 Source 設為 **Deploy from a branch**。
-4. Branch 選擇 `main`，資料夾選 `/ (root)`，按 **Save**。
-5. 等待 GitHub Pages 部署完成後，網站網址通常為 `https://andreyu20031022-beep.github.io/starforge/`。
+3. Source 設為 **Deploy from a branch**。
+4. Branch 選擇 `main`，資料夾選 `/ (root))，按 **Save**。
+5. 等待 GitHub Pages 部署完成。
+
+網站網址： https://andreyu20031022-beep.github.io/starforge/
+
+## 專案方向
+
+STARFORGE 是原創宇宙。世界觀、名稱、勢力、艦艇與介面將持續獨立發展。
