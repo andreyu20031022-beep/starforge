@@ -107,6 +107,7 @@ $("guide-start").addEventListener("click",closeGuide);
 guide.addEventListener("click",e=>{if(e.target===guide)closeGuide()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!guide.hidden)closeGuide()});
 $("content").addEventListener("click",e=>{let b=e.target.closest("[data-action]");if(b&&!b.disabled)act(b.dataset.action)});
+$("target").addEventListener("click",e=>{let b=e.target.closest("[data-action]");if(b&&!b.disabled)act(b.dataset.action)});
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;render()}));
 $("map").addEventListener("click",e=>{let r=$("map").getBoundingClientRect(),x=(e.clientX-r.left)*900/r.width,y=(e.clientY-r.top)*460/r.height;let best=Infinity,idx=-1;s.systems.forEach((p,i)=>{let d=Math.hypot(p.x-x,p.y-y);if(d<best){best=d;idx=i}});if(best<32){s.selected=idx;render()}});
 $("next").addEventListener("click",()=>{s.day++;let mult=1+s.tech.industry*.25;s.credits+=100+s.colonies*30;s.metal+=s.buildings.mine*60*mult+(s.colonies-1)*20;s.crystal+=s.buildings.crystal*30*mult+(s.colonies-1)*10;s.deut+=s.buildings.reactor*20*mult;s.xp+=25;let lvl=Math.floor(s.xp/300)+1;if(lvl>s.level){s.level=lvl;log("帝國升級！目前等級 Lv."+lvl)}else log("資源結算完成。帝國持續運作。");render()});
