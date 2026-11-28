@@ -66,7 +66,7 @@ function render(){
 }
 function act(a){
  if(a==="colonize"){let p=s.systems[s.selected];if(p.owner!=="neutral"||!can([200,100,0,0]))return;pay([200,100,0,0]);p.owner="you";s.colonies++;s.xp+=100;log("成功殖民 "+p.name+"！帝國疆域擴張。")}
- else if(a==="attack"){let p=s.systems[s.selected];if(p.owner!=="enemy"||power()<60)return;let need=p.name==="泰坦邊疆"?180:60;if(power()<need){log("攻擊失敗！敵軍戰力過高，請增強艦隊。");return}p.owner="you";s.colonies++;s.xp+=250;s.metal+=180;s.crystal+=100;log("戰鬥勝利！已攻佔 "+p.name+"，獲得戰利品。")}
+ else if(a==="attack"){let p=s.systems[s.selected];if(p.owner!=="enemy"||power()<60)return;let need=p.name==="最後邊疆"?180:60;if(power()<need){log("攻擊失敗！敵軍戰力過高，請增強艦隊。");return}p.owner="you";s.colonies++;s.xp+=250;s.metal+=180;s.crystal+=100;log("戰鬥勝利！已攻佔 "+p.name+"，獲得戰利品。")}
  else if(a.startsWith("build-")){let k=a.slice(6),c=buildings[k].cost.map(x=>x*(s.buildings[k]+1));if(!can(c))return;pay(c);s.buildings[k]++;log(buildings[k].name+"升級至 Lv."+s.buildings[k])}
  else if(a.startsWith("ship-")){let k=a.slice(5),d=ships[k];if(!can(d.cost))return;pay(d.cost);s.ships[k]++;log("完成建造："+d.name)}
  else if(a.startsWith("tech-")){let k=a.slice(5),d=techs[k],c=d.cost.map(x=>x*(s.tech[k]+1));if(!can(c))return;pay(c);s.tech[k]++;log(d.name+"研究完成，達到 Lv."+s.tech[k])}
