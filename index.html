@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071326"><title>星際霸權 STARFORGE</title>
+<meta name="theme-color" content="#071326"><title>STARFORGE 2.0｜灰燼紀元</title>
 <style>
 :root{color-scheme:dark;--bg:#090b10;--panel:#171b22;--line:#3a3d43;--muted:#a7a49b;--blue:#8297a5;--gold:#c4a66a;--red:#ad514d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#332d27,#11151b 55%,#090b10 90%);color:#e8f2ff;font:15px system-ui,-apple-system,"Noto Sans TC",sans-serif}
@@ -53,7 +53,7 @@ function target(){
 }
 function renderTab(){
  let h="";
- if(tab==="galaxy")h=`<strong>星域情報</strong><div class="grid columns" style="margin-top:10px"><div class="stat"><span>🌍 已控制星系</span><strong>${s.colonies} / 6</strong></div><div class="stat"><span>👾 敵對星系</span><strong>${s.systems.filter(x=>x.owner==="enemy").length}</strong></div></div><p class="muted">殖民中立星球可擴大資源產量。集結艦隊並擊敗敵方勢力，奪取他們的星系。</p>`;
+ if(tab==="galaxy")h=`<strong>星域情報｜30 個戰略星系</strong><div class="grid columns" style="margin-top:10px"><div class="stat"><span>🌍 已控制星系</span><strong>${s.colonies} / 30</strong></div><div class="stat"><span>👾 敵對星系</span><strong>${s.systems.filter(x=>x.owner==="enemy").length}</strong></div></div><p class="muted">殖民中立星球可擴大資源產量。集結艦隊並擊敗敵方勢力，奪取他們的星系。</p>`;
  if(tab==="build")h=`<strong>🏗️ 基地建設</strong><p class="muted">升級首都設施，提升每回合資源產量。</p>`+Object.entries(buildings).map(([k,b])=>{let c=b.cost.map(x=>x*(s.buildings[k]+1));return `<div class="item"><div><b>${b.icon} ${b.name} · Lv.${s.buildings[k]}</b><p>${b.desc}</p><p>升級費用：${cost(c)}</p></div>${button("升級","build-"+k,!can(c))}</div>`}).join("");
  if(tab==="fleet")h=`<strong>🚀 艦隊船塢</strong><p class="muted">建造艦艇，保衛帝國並征服敵對星域。</p>`+Object.entries(ships).map(([k,b])=>`<div class="item"><div><b>${b.icon} ${b.name} × ${s.ships[k]}</b><p>${b.desc}</p><p>戰力 ${b.power}｜費用：${cost(b.cost)}</p></div>${button("建造","ship-"+k,!can(b.cost))}</div>`).join("")+`<div class="stat"><span>總戰力</span><strong>${fmt(power())}</strong></div>`;
  if(tab==="campaign")h=`<strong>戰役 I：最後邊疆 // THE LAST FRONTIER</strong><div class="target"><b>最高統帥部命令</b><p>重建邊疆艦隊、收復失聯殖民地，並突破最後防線。戰役進度會隨你的擴張與戰鬥更新。</p></div><div class="item"><div><b>命令一：重建邊疆艦隊</b><p>艦隊戰力達到 500，目前 ${power()}。</p></div></div><div class="item"><div><b>命令二：收復失聯殖民地</b><p>建立殖民地並攻佔敵方星系，逐步擴張帝國疆域。</p></div></div><div class="item"><div><b>命令三：突破最後防線</b><p>選取「最後邊疆」星系並擊敗守軍。</p></div></div>`;
