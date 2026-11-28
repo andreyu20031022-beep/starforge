@@ -6,7 +6,7 @@
 
 使用瀏覽器開啟 `index.html`，或前往 GitHub Pages 網站。遊戲進度會自動儲存在目前瀏覽器的 `localStorage`，也可使用「儲存戰役」手動儲存。
 
-## 2.0：THE AGE OF ASH
+## 新手指南\n\n第一次遊玩？請先閱讀 [STARFORGE 2.0 新手指揮官指南](GUIDE.md)，了解資源、殖民、建設、艦隊與戰鬥。\n\n## 2.0：THE AGE OF ASH
 
 - 灰燼紀元軍事指揮中心視覺主題。
 - 30 個星系的星域地圖與可選取節點。
