@@ -74,8 +74,12 @@ function draw(){
 }
 function target(){
  const a=s.systems[s.selected];$("mapname").textContent=a.name;
- let action=a.owner==="neutral"?button("🚩 殖民（200 信用點、100 金屬）","colonize",!can([200,100,0,0]),"primary"):a.owner==="enemy"?button("⚔️ 發動攻擊（需要戰力 60）","attack",power()<60,"danger"):"";
- $("target").innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px"><strong>${safe(a.name)}</strong><span>${a.owner==="you"?"🔵 我方領地":a.owner==="enemy"?"🔴 敵對勢力":"🟡 未開發星球"}</span></div><p class="muted">${safe(a.desc)}</p><div style="margin-top:9px">${action}</div>`;
+ const affordable=can([200,100,0,0]);
+ let action=a.owner==="neutral"?button("🚩 殖民（200 信用點、100 金屬）","colonize",!affordable,"primary"):a.owner==="enemy"?button("⚔️ 發動攻擊（需要戰力 60）","attack",power()<(a.name==="最後邊疆"?180:60),"danger"):"";
+ const hint=a.owner==="neutral"&&!affordable?'<p class="muted">資源不足：殖民需要 200 信用點與 100 金屬。</p>':"";
+ $("target").innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px"><strong>${safe(a.name)}</strong><span>${a.owner==="you"?"🔵 我方領地":a.owner==="enemy"?"🔴 敵對勢力":"🟡 未開發星球"}</span></div><p class="muted">${safe(a.desc)}</p>${hint}<div style="margin-top:9px">${action}</div>`;
+ const actionButton=$("target").querySelector("[data-action]");
+ if(actionButton)actionButton.addEventListener("click",()=>{if(!actionButton.disabled)act(actionButton.dataset.action)});
 }
 function renderTab(){
  let h="";
@@ -107,7 +111,7 @@ $("guide-start").addEventListener("click",closeGuide);
 guide.addEventListener("click",e=>{if(e.target===guide)closeGuide()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!guide.hidden)closeGuide()});
 $("content").addEventListener("click",e=>{let b=e.target.closest("[data-action]");if(b&&!b.disabled)act(b.dataset.action)});
-$("target").addEventListener("click",e=>{let b=e.target.closest("[data-action]");if(b&&!b.disabled)act(b.dataset.action)});
+
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;render()}));
 $("map").addEventListener("click",e=>{let r=$("map").getBoundingClientRect(),x=(e.clientX-r.left)*900/r.width,y=(e.clientY-r.top)*460/r.height;let best=Infinity,idx=-1;s.systems.forEach((p,i)=>{let d=Math.hypot(p.x-x,p.y-y);if(d<best){best=d;idx=i}});if(best<32){s.selected=idx;render()}});
 $("next").addEventListener("click",()=>{s.day++;let mult=1+s.tech.industry*.25;s.credits+=100+s.colonies*30;s.metal+=s.buildings.mine*60*mult+(s.colonies-1)*20;s.crystal+=s.buildings.crystal*30*mult+(s.colonies-1)*10;s.deut+=s.buildings.reactor*20*mult;s.xp+=25;let lvl=Math.floor(s.xp/300)+1;if(lvl>s.level){s.level=lvl;log("帝國升級！目前等級 Lv."+lvl)}else log("資源結算完成。帝國持續運作。");render()});
