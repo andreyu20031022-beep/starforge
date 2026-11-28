@@ -9,10 +9,16 @@
 main{max-width:1100px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:25px;font-weight:900;letter-spacing:2px}.sub{font-size:11px;color:var(--muted);letter-spacing:3px}
 button{cursor:pointer;border:1px solid var(--line);background:#172a45;color:#e8f2ff;border-radius:9px;padding:9px 12px;font-weight:700}button:hover{border-color:var(--blue);background:#1c385d}button:disabled{opacity:.35;cursor:not-allowed}.primary{background:#1765b8;border-color:#3287d8}.danger{border-color:#844151;color:#ffc0ca}
 .grid{display:grid;gap:10px}.resources{grid-template-columns:repeat(4,1fr);margin:16px 0}.stat,.panel{background:linear-gradient(145deg,#20242b,#12161c);border:1px solid var(--line);border-radius:13px;padding:13px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:20px}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.mapwrap{margin:12px 0}.maphead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}.map{width:100%;display:block;background:#061225;border:1px solid #243b59;border-radius:10px;touch-action:manipulation}.target{margin-top:10px;background:#0a192d;border:1px solid var(--line);padding:12px;border-radius:10px}.muted{color:var(--muted);font-size:12px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.tabs button{padding:12px 4px}.tabs .on{border-color:var(--blue);background:#153b60}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}.item p{margin:4px 0 0;color:var(--muted);font-size:12px}.log{font-size:12px;color:#bdd0e8;padding:6px 0;border-bottom:1px solid #20334c}.columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.footer{color:var(--muted);font-size:11px;text-align:center;padding:18px}
+
+.guide-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:14px}
+.guide-backdrop[hidden]{display:none}
+.guide-window{width:min(760px,100%);max-height:min(88vh,900px);display:flex;flex-direction:column;background:#171b22;border:1px solid #62543e;border-radius:14px;box-shadow:0 24px 80px #000b;overflow:hidden}
+.guide-head,.guide-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#20242b;border-bottom:1px solid var(--line)}
+.guide-head h2{margin:3px 0 0;font-size:21px}.guide-body{overflow:auto;padding:8px 22px 20px;line-height:1.65}.guide-body h3{color:#d6b77b;font-size:15px;margin:19px 0 5px}.guide-body p{margin:7px 0}.guide-body ul,.guide-body ol{padding-left:23px;margin:6px 0}.guide-body li{margin:4px 0}.guide-lead{font-size:15px;color:#e8d8b8}.guide-note{background:#29251f;border-left:3px solid var(--gold);padding:9px 12px;border-radius:5px;color:#d8c7a8;font-size:13px}.guide-foot{border-top:1px solid var(--line);border-bottom:0}.guide-foot button{white-space:nowrap}
 @media(max-width:600px){main{padding:11px}.resources{grid-template-columns:repeat(2,1fr)}.stat{padding:10px}.stat strong{font-size:18px}.tabs button{font-size:12px}.item{align-items:flex-start}.item button{white-space:nowrap}.brand{font-size:21px}.columns{grid-template-columns:1fr}}
 </style></head>
 <body><main>
-<header class="top"><div><div class="brand">✦ STARFORGE 2.0</div><div class="sub">THE AGE OF ASH · 灰燼紀元</div></div><div><button id="save">儲存進度</button> <button id="reset" class="danger">重新開始</button></div></header>
+<header class="top"><div><div class="brand">✦ STARFORGE 2.0</div><div class="sub">THE AGE OF ASH · 灰燼紀元</div></div><div><button id="help" title="開啟新手指南">📖 新手指南</button> <button id="save">儲存進度</button> <button id="reset" class="danger">重新開始</button></div></header>
 <section class="grid resources">
 <div class="stat"><span>💰 信用點</span><strong id="credits">500</strong></div><div class="stat"><span>🔩 金屬</span><strong id="metal">300</strong></div><div class="stat"><span>💎 水晶</span><strong id="crystal">150</strong></div><div class="stat"><span>⚡ 重氫</span><strong id="deut">100</strong></div></section>
 <section class="panel bar"><div><div class="muted">銀河紀年</div><strong id="day">第 1 日</strong></div><div><div class="muted">帝國等級</div><strong id="level">Lv.1</strong></div><div><div class="muted">艦隊戰力</div><strong id="power">10</strong></div><button id="next" class="primary">⏩ 結束回合</button></section>
@@ -22,6 +28,26 @@ button{cursor:pointer;border:1px solid var(--line);background:#172a45;color:#e8f
 <section class="panel" style="margin-top:12px"><strong>📡 指揮紀錄</strong><div id="logs" style="margin-top:8px"></div></section>
 <div class="footer">STARFORGE 2.0 · THE AGE OF ASH · 原創黑暗軍事科幻策略遊戲 · 進度自動儲存於此瀏覽器</div>
 </main>
+
+<div id="guide" class="guide-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="guide-title">
+ <section class="guide-window">
+  <header class="guide-head"><div><div class="muted">COMMANDER'S FIELD MANUAL</div><h2 id="guide-title">📖 新手指揮官指南</h2></div><button id="close-guide" aria-label="關閉新手指南">✕</button></header>
+  <div class="guide-body">
+   <p class="guide-lead">指揮官，歡迎來到灰燼紀元。你的任務是擴張星域、建立工業基地、組建艦隊，並攻下「最後邊疆」。</p>
+   <h3>1. 先認識主畫面</h3><ul><li><b>資源列：</b>信用點、金屬、水晶、重氫；建造、升級與研究都會消耗資源。</li><li><b>星域地圖：</b>點擊星球節點查看情報。藍色是我方、黃色是中立、紅色是敵對。</li><li><b>五個分頁：</b>星系、建設、艦隊、科技司令部、戰役命令。</li><li><b>結束回合：</b>領取資源收入並推進日期。</li></ul>
+   <h3>2. 你的初始力量</h3><p>開局有 500 信用點、300 金屬、150 水晶、100 重氫，以及一支初始艦隊。初始艦隊戰力約 <b>416</b>，足以挑戰一般敵對星系。</p>
+   <h3>3. 如何殖民星系</h3><ol><li>在星圖點選黃色中立星系。</li><li>確認至少有 <b>200 信用點與 100 金屬</b>。</li><li>按下「殖民」。成功後星系會變成藍色，並增加帝國收入。</li></ol>
+   <h3>4. 建設與資源收入</h3><ul><li><b>金屬礦場：</b>每級每回合增加 60 金屬。</li><li><b>水晶精煉廠：</b>每級每回合增加 30 水晶。</li><li><b>重氫反應爐：</b>每級每回合增加 20 重氫。</li><li>每回合另有信用點收入；控制更多星系也會提高額外資源收入。</li></ul>
+   <h3>5. 建造艦隊</h3><p>到「艦隊」分頁查看艦艇費用與戰力，再按「建造」。截擊機便宜、主力艦戰力較高；建造前請確認四種資源都足夠。</p>
+   <h3>6. 科技研究</h3><p>到「科技司令部」選擇研究項目。重型武器學每級提高艦隊戰力 20%；戰時工業總動員每級提高工業產量 25%。其他科技目前尚未連結實際遊戲效果。</p>
+   <h3>7. 如何攻擊敵方</h3><ol><li>在星圖選取紅色敵對星系。</li><li>一般敵對星系需要至少 <b>60 戰力</b>。</li><li>「最後邊疆」需要至少 <b>180 戰力</b>。</li><li>按下「發動攻擊」即可嘗試攻佔。</li></ol>
+   <p class="guide-note">目前戰鬥採用戰力門檻判定，不會逐艘計算艦艇損失，也沒有即時戰鬥畫面；敵軍目前不會主動反擊。</p>
+   <h3>8. 儲存與新手建議</h3><p>遊戲每 15 秒自動儲存，也可按右上角「儲存進度」。存檔只保存在目前瀏覽器與裝置。</p><p><b>推薦開局：</b>先殖民附近中立星系 → 結束回合累積資源 → 升級工業設施 → 建造主力艦 → 研究重型武器學 → 擴張並攻佔最後邊疆。</p>
+  </div>
+  <footer class="guide-foot"><span class="muted">STARFORGE 2.0 · THE AGE OF ASH</span><button id="guide-start" class="primary">明白，開始指揮</button></footer>
+ </section>
+</div>
+
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -72,6 +98,14 @@ function act(a){
  else if(a.startsWith("tech-")){let k=a.slice(5),d=techs[k],c=d.cost.map(x=>x*(s.tech[k]+1));if(!can(c))return;pay(c);s.tech[k]++;log(d.name+"研究完成，達到 Lv."+s.tech[k])}
  render();
 }
+const guide=$("guide");
+function openGuide(){guide.hidden=false;$("close-guide").focus()}
+function closeGuide(){guide.hidden=true;$("help").focus()}
+$("help").addEventListener("click",openGuide);
+$("close-guide").addEventListener("click",closeGuide);
+$("guide-start").addEventListener("click",closeGuide);
+guide.addEventListener("click",e=>{if(e.target===guide)closeGuide()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!guide.hidden)closeGuide()});
 $("content").addEventListener("click",e=>{let b=e.target.closest("[data-action]");if(b&&!b.disabled)act(b.dataset.action)});
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;render()}));
 $("map").addEventListener("click",e=>{let r=$("map").getBoundingClientRect(),x=(e.clientX-r.left)*900/r.width,y=(e.clientY-r.top)*460/r.height;let best=Infinity,idx=-1;s.systems.forEach((p,i)=>{let d=Math.hypot(p.x-x,p.y-y);if(d<best){best=d;idx=i}});if(best<32){s.selected=idx;render()}});
